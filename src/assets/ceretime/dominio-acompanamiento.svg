@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 880 392"
+        role="img"
+        aria-labelledby="dominio-acompanamiento-title dominio-acompanamiento-desc" id="dominio-acompanamiento-root"
+      >
+        <title id="dominio-acompanamiento-title">Flujo del dominio de acompañamiento en CERETIME</title>
+        <desc id="dominio-acompanamiento-desc">Ciclo completo desde la solicitud con necesidades de acceso hasta la revisión, el acompañamiento activo, la reserva de atenciones sin cruces y el registro de seguimiento con historial permanente.</desc>
+        <defs>
+      <style>#dominio-acompanamiento-root { --paper: #0c1426;
+        --paper-2: #152036;
+        --ink: #f8fafc;
+        --muted: #cbd5e1;
+        --soft: #94a3b8;
+        --rule: rgba(248, 250, 252, 0.14);
+        --rule-solid: rgba(248, 250, 252, 0.24);
+        --accent: #7dd3fc;
+        --accent-tint: rgba(125, 211, 252, 0.1);
+        --link: #93c5fd; }
+      #dominio-acompanamiento-root { color: var(--ink); font-family: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }</style>
+          <marker id="dominio-acompanamiento-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#cbd5e1" />
+          </marker>
+          <marker id="dominio-acompanamiento-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#7dd3fc" />
+          </marker>
+          <marker id="dominio-acompanamiento-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#93c5fd" />
+          </marker>
+        </defs>
+
+        <!-- Background -->
+        <rect width="880" height="392" fill="#0c1426" />
+
+        <!-- Arrows (drawn before boxes) -->
+        <!-- 1. Solicitud -> Revisión -->
+        <line x1="224" y1="80" x2="304" y2="80" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#dominio-acompanamiento-arrow)" />
+        <rect x="242" y="60" width="44" height="12" rx="2" fill="#0c1426" />
+        <text x="264" y="69" fill="#94a3b8" font-size="8" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">ENVÍA</text>
+
+        <!-- 2. Revisión -> Acompañamiento (focal path) -->
+        <line x1="504" y1="80" x2="584" y2="80" stroke="#7dd3fc" stroke-width="1.4" marker-end="url(#dominio-acompanamiento-arrow-accent)" />
+        <rect x="518" y="60" width="52" height="12" rx="2" fill="#0c1426" />
+        <text x="544" y="69" fill="#7dd3fc" font-size="8" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">ACEPTA</text>
+
+        <!-- 3. Acompañamiento -> Atención agendada (2-bend elbow) -->
+        <path d="M 684,120 V 152 Q 684,160 676,160 H 434 Q 426,160 426,168 V 200" fill="none" stroke="#7dd3fc" stroke-width="1.4" marker-end="url(#dominio-acompanamiento-arrow-accent)" />
+        <rect x="506" y="140" width="96" height="12" rx="2" fill="#0c1426" />
+        <text x="554" y="149" fill="#7dd3fc" font-size="8" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">AGENDA HORAS</text>
+
+        <!-- 4. Disponibilidad -> Atención agendada -->
+        <line x1="244" y1="240" x2="324" y2="240" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#dominio-acompanamiento-arrow)" />
+        <rect x="260" y="220" width="48" height="12" rx="2" fill="#0c1426" />
+        <text x="284" y="229" fill="#94a3b8" font-size="8" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">CUPOS</text>
+
+        <!-- 5. Atención agendada -> Seguimiento -->
+        <line x1="528" y1="240" x2="608" y2="240" stroke="#7dd3fc" stroke-width="1.4" marker-end="url(#dominio-acompanamiento-arrow-accent)" />
+        <rect x="536" y="220" width="64" height="12" rx="2" fill="#0c1426" />
+        <text x="568" y="229" fill="#7dd3fc" font-size="8" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">REGISTRA</text>
+
+        <!-- 6. Seguimiento -> Acompañamiento (dashed history feedback) -->
+        <line x1="744" y1="200" x2="744" y2="120" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#dominio-acompanamiento-arrow)" />
+        <rect x="752" y="154" width="76" height="12" rx="2" fill="#0c1426" />
+        <text x="790" y="163" fill="#94a3b8" font-size="8" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">HISTORIAL</text>
+
+        <!-- Node 1: Solicitud o derivación -->
+        <rect x="36" y="40" width="188" height="80" rx="6" fill="#0c1426" />
+        <rect x="36" y="40" width="188" height="80" rx="6" fill="#152036" stroke="#f8fafc" stroke-width="1" stroke-opacity="0.24" />
+        <rect x="44" y="48" width="52" height="14" rx="2" fill="none" stroke="#cbd5e1" stroke-width="0.8" stroke-opacity="0.4" />
+        <text x="70" y="58" fill="#94a3b8" font-size="7" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">INGRESO</text>
+        <text x="130" y="84" fill="#f8fafc" font-size="13" font-weight="600" font-family="'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Solicitud o derivación</text>
+        <text x="130" y="102" fill="#94a3b8" font-size="9" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle">necesidades de acceso</text>
+
+        <!-- Node 2: Revisión CERETI -->
+        <rect x="304" y="40" width="200" height="80" rx="6" fill="#0c1426" />
+        <rect x="304" y="40" width="200" height="80" rx="6" fill="#152036" stroke="#f8fafc" stroke-width="1" stroke-opacity="0.24" />
+        <rect x="312" y="48" width="68" height="14" rx="2" fill="none" stroke="#cbd5e1" stroke-width="0.8" stroke-opacity="0.4" />
+        <text x="346" y="58" fill="#94a3b8" font-size="7" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">EVALUACIÓN</text>
+        <text x="404" y="84" fill="#f8fafc" font-size="13" font-weight="600" font-family="'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Revisión CERETI</text>
+        <text x="404" y="102" fill="#94a3b8" font-size="9" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle">pide info · deriva · acepta</text>
+
+        <!-- Node 3: Acompañamiento (FOCAL) -->
+        <rect x="584" y="40" width="260" height="80" rx="6" fill="#0c1426" />
+        <rect x="584" y="40" width="260" height="80" rx="6" fill="#7dd3fc" stroke="#7dd3fc" stroke-width="1.4" fill-opacity="0.1" />
+        <rect x="592" y="48" width="52" height="14" rx="2" fill="none" stroke="#7dd3fc" stroke-width="0.8" stroke-opacity="0.55" />
+        <text x="618" y="58" fill="#7dd3fc" font-size="7" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">NÚCLEO</text>
+        <text x="714" y="84" fill="#f8fafc" font-size="13" font-weight="600" font-family="'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Acompañamiento</text>
+        <text x="714" y="102" fill="#cbd5e1" font-size="9" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle">activo · pausado · cierre inmutable</text>
+
+        <!-- Node 4: Disponibilidad y espacios -->
+        <rect x="36" y="200" width="208" height="80" rx="6" fill="#0c1426" />
+        <rect x="36" y="200" width="208" height="80" rx="6" fill="#152036" stroke="#f8fafc" stroke-width="1" stroke-opacity="0.24" />
+        <rect x="44" y="208" width="48" height="14" rx="2" fill="none" stroke="#cbd5e1" stroke-width="0.8" stroke-opacity="0.4" />
+        <text x="68" y="218" fill="#94a3b8" font-size="7" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">AGENDA</text>
+        <text x="140" y="244" fill="#f8fafc" font-size="13" font-weight="600" font-family="'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Disponibilidad y espacios</text>
+        <text x="140" y="262" fill="#94a3b8" font-size="9" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle">bloques · accesibilidad · online</text>
+
+        <!-- Node 5: Atención agendada -->
+        <rect x="324" y="200" width="204" height="80" rx="6" fill="#0c1426" />
+        <rect x="324" y="200" width="204" height="80" rx="6" fill="#152036" stroke="#f8fafc" stroke-width="1" stroke-opacity="0.24" />
+        <rect x="332" y="208" width="48" height="14" rx="2" fill="none" stroke="#cbd5e1" stroke-width="0.8" stroke-opacity="0.4" />
+        <text x="356" y="218" fill="#94a3b8" font-size="7" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">SESIÓN</text>
+        <text x="426" y="244" fill="#f8fafc" font-size="13" font-weight="600" font-family="'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Atención agendada</text>
+        <text x="426" y="262" fill="#94a3b8" font-size="9" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle">sin cruces · justificación 5 días</text>
+
+        <!-- Node 6: Seguimiento e historial -->
+        <rect x="608" y="200" width="236" height="80" rx="6" fill="#0c1426" />
+        <rect x="608" y="200" width="236" height="80" rx="6" fill="#152036" stroke="#f8fafc" stroke-width="1" stroke-opacity="0.24" />
+        <rect x="616" y="208" width="76" height="14" rx="2" fill="none" stroke="#cbd5e1" stroke-width="0.8" stroke-opacity="0.4" />
+        <text x="654" y="218" fill="#94a3b8" font-size="7" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">TRAZABILIDAD</text>
+        <text x="726" y="244" fill="#f8fafc" font-size="13" font-weight="600" font-family="'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Seguimiento e historial</text>
+        <text x="726" y="262" fill="#94a3b8" font-size="9" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle">acuerdos · tareas · notas internas</text>
+
+        <!-- Legend strip -->
+        <line x1="36" y1="324" x2="844" y2="324" stroke="#f8fafc" stroke-width="0.8" stroke-opacity="0.14" />
+        <text x="36" y="348" fill="#94a3b8" font-size="8" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" letter-spacing="0.14em">LEYENDA</text>
+
+        <rect x="120" y="338" width="14" height="12" rx="2" fill="#7dd3fc" stroke="#7dd3fc" stroke-width="1.2" fill-opacity="0.1" />
+        <text x="142" y="348" fill="#cbd5e1" font-size="10" font-family="'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif">Entidad central del dominio</text>
+
+        <line x1="328" y1="344" x2="356" y2="344" stroke="#7dd3fc" stroke-width="1.4" marker-end="url(#dominio-acompanamiento-arrow-accent)" />
+        <text x="364" y="348" fill="#cbd5e1" font-size="10" font-family="'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif">Flujo principal</text>
+
+        <line x1="484" y1="344" x2="512" y2="344" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#dominio-acompanamiento-arrow)" />
+        <text x="520" y="348" fill="#cbd5e1" font-size="10" font-family="'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif">Conservación de historial</text>
+
+        <text x="36" y="372" fill="#94a3b8" font-size="9" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace">Sin diagnósticos clínicos ni certificados almacenados · notas internas restringidas a profesionales</text>
+      </svg>

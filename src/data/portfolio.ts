@@ -1,4 +1,5 @@
 import type { PortfolioEntry } from "@/types";
+import ceretimePreview from "@/assets/ceretime/arquitectura-equipos.svg";
 import cuestionariosCardPreview from "@/assets/cuestionarios/original.png";
 import cuestionariosSpotlightPreview from "@/assets/cuestionarios/quiz-card.png";
 import infuctPreview from "@/assets/infuct/home.png";
@@ -112,6 +113,15 @@ export const portfolio: PortfolioEntry[] = [
   //   image: trianglePreview,
   //   featured: true,
   // },
+  {
+    slug: "ceretime",
+    title: "CERETIME",
+    category: "academic",
+    status: "finished",
+    date: "2.º semestre · 2026",
+    links: [],
+    image: ceretimePreview,
+  },
   {
     slug: "myno",
     title: "Myno",

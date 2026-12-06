@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 880 456"
+        role="img"
+        aria-labelledby="arquitectura-equipos-title arquitectura-equipos-desc" id="arquitectura-equipos-root"
+      >
+        <title id="arquitectura-equipos-title">Arquitectura del sistema y responsabilidades entre TI4 y TI2</title>
+        <desc id="arquitectura-equipos-desc">Separación del monorepo CERETIME entre el equipo de cuarto año dueño de la app móvil y el equipo de segundo año dueño de la web y el backend Convex en cuatro capas, conectados a identidad, privacidad y despliegue en Kubero.</desc>
+        <defs>
+      <style>#arquitectura-equipos-root { --paper: #0c1426;
+        --paper-2: #152036;
+        --ink: #f8fafc;
+        --muted: #cbd5e1;
+        --soft: #94a3b8;
+        --rule: rgba(248, 250, 252, 0.14);
+        --rule-solid: rgba(248, 250, 252, 0.24);
+        --accent: #7dd3fc;
+        --accent-tint: rgba(125, 211, 252, 0.1);
+        --link: #93c5fd; }
+      #arquitectura-equipos-root { color: var(--ink); font-family: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }</style>
+          <marker id="arquitectura-equipos-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#cbd5e1" />
+          </marker>
+          <marker id="arquitectura-equipos-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#7dd3fc" />
+          </marker>
+          <marker id="arquitectura-equipos-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#93c5fd" />
+          </marker>
+        </defs>
+
+        <!-- Background -->
+        <rect width="880" height="456" fill="#0c1426" />
+
+        <!-- Ownership Zones (drawn first) -->
+        <!-- Zone 1: TI4 -->
+        <rect x="28" y="24" width="232" height="152" rx="8" fill="#f8fafc" stroke="#f8fafc" stroke-width="0.9" stroke-dasharray="4,3" fill-opacity="0.02" stroke-opacity="0.14" />
+        <rect x="40" y="28" width="152" height="14" rx="2" fill="#0c1426" />
+        <text x="116" y="38" fill="#94a3b8" font-size="7" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.14em">TI4 · 4.º AÑO · MOBILE</text>
+
+        <!-- Zone 2: TI2 -->
+        <rect x="304" y="24" width="548" height="152" rx="8" fill="#f8fafc" stroke="#f8fafc" stroke-width="0.9" stroke-dasharray="4,3" fill-opacity="0.02" stroke-opacity="0.14" />
+        <rect x="316" y="28" width="204" height="14" rx="2" fill="#0c1426" />
+        <text x="418" y="38" fill="#94a3b8" font-size="7" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.14em">TI2 · 2.º AÑO · WEB Y BACKEND</text>
+
+        <!-- Connectors (drawn before boxes) -->
+        <!-- 1. Web -> Convex -->
+        <line x1="532" y1="106" x2="604" y2="106" stroke="#7dd3fc" stroke-width="1.4" marker-end="url(#arquitectura-equipos-arrow-accent)" />
+        <rect x="550" y="86" width="36" height="12" rx="2" fill="#0c1426" />
+        <text x="568" y="95" fill="#7dd3fc" font-size="8" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">API</text>
+
+        <!-- 2. Mobile -> Convex (shared contracts via open channel y=208) -->
+        <path d="M 184,152 V 200 Q 184,208 192,208 H 644 Q 652,208 652,200 V 152" fill="none" stroke="#7dd3fc" stroke-width="1.4" marker-end="url(#arquitectura-equipos-arrow-accent)" />
+        <rect x="352" y="188" width="84" height="12" rx="2" fill="#0c1426" />
+        <text x="394" y="197" fill="#7dd3fc" font-size="8" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">CONTRATOS</text>
+
+        <!-- 3. Mobile -> Better Auth (vertical straight) -->
+        <line x1="116" y1="152" x2="116" y2="288" stroke="#93c5fd" stroke-width="1.2" marker-end="url(#arquitectura-equipos-arrow-link)" />
+        <rect x="52" y="216" width="56" height="12" rx="2" fill="#0c1426" />
+        <text x="80" y="225" fill="#93c5fd" font-size="8" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">SESIÓN</text>
+
+        <!-- 4. Better Auth -> Privacidad y roles -->
+        <line x1="260" y1="330" x2="324" y2="330" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#arquitectura-equipos-arrow)" />
+        <rect x="266" y="310" width="52" height="12" rx="2" fill="#0c1426" />
+        <text x="292" y="319" fill="#94a3b8" font-size="8" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">ROLES</text>
+
+        <!-- 5. Privacidad -> Convex (route via y=252, enters at x=688 > 652, zero crossings) -->
+        <path d="M 488,288 V 260 Q 488,252 496,252 H 680 Q 688,252 688,244 V 152" fill="none" stroke="#cbd5e1" stroke-width="1.2" marker-end="url(#arquitectura-equipos-arrow)" />
+        <rect x="556" y="232" width="68" height="12" rx="2" fill="#0c1426" />
+        <text x="590" y="241" fill="#94a3b8" font-size="8" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">AUTORIZA</text>
+
+        <!-- 6. Convex -> Kubero deploy (dashed straight vertical at x=736) -->
+        <line x1="736" y1="152" x2="736" y2="288" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#arquitectura-equipos-arrow)" />
+        <rect x="744" y="216" width="56" height="12" rx="2" fill="#0c1426" />
+        <text x="772" y="225" fill="#94a3b8" font-size="8" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.06em">DEPLOY</text>
+
+        <!-- Node 1: App Móvil -->
+        <rect x="48" y="60" width="192" height="92" rx="6" fill="#0c1426" />
+        <rect x="48" y="60" width="192" height="92" rx="6" fill="#152036" stroke="#f8fafc" stroke-width="1" stroke-opacity="0.24" />
+        <rect x="56" y="68" width="60" height="14" rx="2" fill="none" stroke="#cbd5e1" stroke-width="0.8" stroke-opacity="0.4" />
+        <text x="86" y="78" fill="#94a3b8" font-size="7" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">APP MÓVIL</text>
+        <text x="144" y="110" fill="#f8fafc" font-size="13" font-weight="600" font-family="'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Expo · React Native</text>
+        <text x="144" y="128" fill="#94a3b8" font-size="9" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle">apps/mobile · 49 tests</text>
+
+        <!-- Node 2: App Web -->
+        <rect x="324" y="60" width="208" height="92" rx="6" fill="#0c1426" />
+        <rect x="324" y="60" width="208" height="92" rx="6" fill="#152036" stroke="#f8fafc" stroke-width="1" stroke-opacity="0.24" />
+        <rect x="332" y="68" width="52" height="14" rx="2" fill="none" stroke="#cbd5e1" stroke-width="0.8" stroke-opacity="0.4" />
+        <text x="358" y="78" fill="#94a3b8" font-size="7" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">APP WEB</text>
+        <text x="428" y="110" fill="#f8fafc" font-size="13" font-weight="600" font-family="'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" text-anchor="middle">React · TanStack Router</text>
+        <text x="428" y="128" fill="#94a3b8" font-size="9" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle">apps/web · Vite · 57 tests</text>
+
+        <!-- Node 3: Backend Convex (FOCAL) -->
+        <rect x="604" y="60" width="228" height="92" rx="6" fill="#0c1426" />
+        <rect x="604" y="60" width="228" height="92" rx="6" fill="#7dd3fc" stroke="#7dd3fc" stroke-width="1.4" fill-opacity="0.1" />
+        <rect x="612" y="68" width="92" height="14" rx="2" fill="none" stroke="#7dd3fc" stroke-width="0.8" stroke-opacity="0.55" />
+        <text x="658" y="78" fill="#7dd3fc" font-size="7" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">BACKEND · 4 CAPAS</text>
+        <text x="718" y="110" fill="#f8fafc" font-size="13" font-weight="600" font-family="'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Convex + Dominio</text>
+        <text x="718" y="128" fill="#cbd5e1" font-size="9" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle">pres · app · dominio · infra</text>
+        <text x="718" y="142" fill="#94a3b8" font-size="8" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle">convex/ · 118 tests</text>
+
+        <!-- Node 4: Better Auth + Google -->
+        <rect x="48" y="288" width="212" height="84" rx="6" fill="#0c1426" />
+        <rect x="48" y="288" width="212" height="84" rx="6" fill="#152036" stroke="#93c5fd" stroke-width="1" stroke-opacity="0.45" />
+        <rect x="56" y="296" width="60" height="14" rx="2" fill="none" stroke="#93c5fd" stroke-width="0.8" stroke-opacity="0.5" />
+        <text x="86" y="306" fill="#93c5fd" font-size="7" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">IDENTIDAD</text>
+        <text x="154" y="334" fill="#f8fafc" font-size="13" font-weight="600" font-family="'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Better Auth + Google</text>
+        <text x="154" y="352" fill="#94a3b8" font-size="9" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle">@alu.uct.cl · @uct.cl</text>
+
+        <!-- Node 5: Privacidad y auditoría -->
+        <rect x="324" y="288" width="224" height="84" rx="6" fill="#0c1426" />
+        <rect x="324" y="288" width="224" height="84" rx="6" fill="#152036" stroke="#f8fafc" stroke-width="1" stroke-opacity="0.24" />
+        <rect x="332" y="296" width="68" height="14" rx="2" fill="none" stroke="#cbd5e1" stroke-width="0.8" stroke-opacity="0.4" />
+        <text x="366" y="306" fill="#94a3b8" font-size="7" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">PRIVACIDAD</text>
+        <text x="436" y="334" fill="#f8fafc" font-size="13" font-weight="600" font-family="'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" text-anchor="middle">4 roles y bitácora</text>
+        <text x="436" y="352" fill="#94a3b8" font-size="9" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle">Ley 21.719 · minimización</text>
+
+        <!-- Node 6: Despliegue Kubero -->
+        <rect x="612" y="288" width="220" height="84" rx="6" fill="#0c1426" />
+        <rect x="612" y="288" width="220" height="84" rx="6" fill="#152036" stroke="#f8fafc" stroke-width="1" stroke-opacity="0.24" />
+        <rect x="620" y="296" width="68" height="14" rx="2" fill="none" stroke="#cbd5e1" stroke-width="0.8" stroke-opacity="0.4" />
+        <text x="654" y="306" fill="#94a3b8" font-size="7" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">OPERACIÓN</text>
+        <text x="722" y="334" fill="#f8fafc" font-size="13" font-weight="600" font-family="'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" text-anchor="middle">Kubero + Docker</text>
+        <text x="722" y="352" fill="#94a3b8" font-size="9" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" text-anchor="middle">web + Convex self-hosted</text>
+
+        <!-- Legend strip -->
+        <line x1="28" y1="404" x2="852" y2="404" stroke="#f8fafc" stroke-width="0.8" stroke-opacity="0.14" />
+        <text x="28" y="428" fill="#94a3b8" font-size="8" font-family="'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace" letter-spacing="0.14em">LEYENDA</text>
+
+        <rect x="112" y="418" width="14" height="12" rx="2" fill="#7dd3fc" stroke="#7dd3fc" stroke-width="1.2" fill-opacity="0.1" />
+        <text x="134" y="428" fill="#cbd5e1" font-size="10" font-family="'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif">Núcleo compartido</text>
+
+        <line x1="268" y1="424" x2="296" y2="424" stroke="#7dd3fc" stroke-width="1.4" marker-end="url(#arquitectura-equipos-arrow-accent)" />
+        <text x="304" y="428" fill="#cbd5e1" font-size="10" font-family="'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif">Contratos tipados</text>
+
+        <line x1="436" y1="424" x2="464" y2="424" stroke="#93c5fd" stroke-width="1.2" marker-end="url(#arquitectura-equipos-arrow-link)" />
+        <text x="472" y="428" fill="#cbd5e1" font-size="10" font-family="'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif">Auth externa (OIDC)</text>
+
+        <rect x="612" y="418" width="14" height="12" rx="2" fill="none" stroke="#f8fafc" stroke-width="1" stroke-dasharray="3,2" stroke-opacity="0.24" />
+        <text x="634" y="428" fill="#cbd5e1" font-size="10" font-family="'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif">Límite estricto de ownership</text>
+      </svg>

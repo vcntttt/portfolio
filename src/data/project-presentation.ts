@@ -77,6 +77,9 @@ export const technologyIcons: Record<string, string> = {
   RevenueCat: "revenuecat",
   PostHog: "posthog",
   Zod: "zod",
+  Linear: "linear",
+  Docker: "docker",
+  Kubero: "kubero",
 };
 
 export const technologyIconSources: Record<string, string> = {
@@ -96,6 +99,7 @@ export const technologyIconClass = (technology: string) => {
 };
 
 const containedPreviewSlugs = new Set([
+  "ceretime",
   "library",
   "triangle",
   "truckly",
